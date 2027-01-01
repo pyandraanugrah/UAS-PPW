@@ -13,14 +13,26 @@ class BukuController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Buku::with('kategori')->orderBy('id');
+        $filter = $request->validate([
+            'q' => ['nullable', 'max:255'],
+            'kategori_id' => ['nullable', 'integer', 'exists:kategoris,id'],
+            'kategori' => ['nullable', 'max:255'],
+        ]);
 
-        // Versi awal: pencarian dan filter belum dapat dikombinasikan.
-        if ($request->filled('q')) {
-            $query->where('judul', 'like', '%'.$request->string('q')->trim().'%');
-        } elseif ($request->filled('kategori_id')) {
-            $query->where('kategori_id', $request->integer('kategori_id'));
-        }
+        // Setiap kondisi diterapkan terpisah (AND) agar pencarian judul dan
+        // filter kategori dapat dikombinasikan.
+        $query = Buku::with('kategori')->orderBy('id')
+            ->when($request->filled('q'), function ($builder) use ($filter) {
+                $builder->where('judul', 'like', '%'.trim($filter['q']).'%');
+            })
+            ->when($request->filled('kategori_id'), function ($builder) use ($filter) {
+                $builder->where('kategori_id', $filter['kategori_id']);
+            })
+            ->when($request->filled('kategori'), function ($builder) use ($filter) {
+                $builder->whereHas('kategori', function ($kategori) use ($filter) {
+                    $kategori->where('nama', 'like', '%'.trim($filter['kategori']).'%');
+                });
+            });
 
         return view('buku.index', [
             'bukus' => $query->get(),

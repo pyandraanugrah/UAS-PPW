@@ -30,6 +30,10 @@
 <h2>Pencarian dan Filter</h2>
 
 <form method="GET" action="{{ route('buku.index') }}">
+    @if (request()->filled('kategori'))
+        <input type="hidden" name="kategori" value="{{ request()->query('kategori') }}">
+    @endif
+
     <p>
         <label for="q">Cari judul</label>
         <input id="q" type="text" name="q" value="{{ request()->query('q') }}">

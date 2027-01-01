@@ -81,6 +81,12 @@ class KatalogBukuTest extends TestCase
             ->assertDontSee('BK001')
             ->assertSee('Ubah');
 
+        $this->actingAs($this->admin())
+            ->get(route('buku.index', ['kategori' => 'Framework']))
+            ->assertOk()
+            ->assertSee('BK002')
+            ->assertDontSee('BK001');
+
         // Pencarian "PHP" hanya cocok dengan BK001 (Pemrograman),
         // filter Framework hanya cocok dengan BK002; gabungan keduanya harus kosong.
         $this->actingAs($this->admin())
