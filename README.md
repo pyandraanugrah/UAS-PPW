@@ -1,8 +1,8 @@
 # UAS Praktikum Pemrograman Web (INF1197) — Paket A: Katalog Buku Laboratorium
 
-**Identitas** (isi sebelum dikumpulkan): Nama `........................`, NIM `........................`, Kelas `........................`, Paket **A**
+**Identitas** : Nama `Muhammad Pancayandra Anugrah`, NIM `2401020154`, Kelas `C`, Paket **A**
 
-**Video demonstrasi:** `........................................................................` (YouTube, unlisted)
+
 
 ---
 
