@@ -28,11 +28,5 @@
     <button type="submit">Masuk</button>
 </form>
 
-<h2>Akun uji</h2>
-<ul>
-    <li>Admin: admin@lab.test / admin123</li>
-    <li>Pembaca: pembaca@lab.test / pembaca123</li>
-</ul>
-
 </body>
 </html>
